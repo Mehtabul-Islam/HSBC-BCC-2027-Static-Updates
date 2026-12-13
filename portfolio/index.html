@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSBC BCC 2027 · Design Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<script>
+/* ============================================================
+   EDIT ONLY THIS LIST.
+   Each line = { caption: "...", link: "...", tag: "..." }
+   tag is optional (a small red label above the caption).
+   ============================================================ */
+const LINKS = [
+  { tag: "Identity",  caption: "Brand Guidelines",        link: "https://drive.google.com/your-link" },
+  { tag: "Identity",  caption: "Profile Pictures",        link: "https://drive.google.com/your-link" },
+  { tag: "Identity",  caption: "Facebook Cover",          link: "https://drive.google.com/your-link" },
+  { tag: "Social",    caption: "Announcement Posts",      link: "https://drive.google.com/your-link" },
+  { tag: "Social",    caption: "Registration Posts",      link: "https://drive.google.com/your-link" },
+  { tag: "Templates", caption: "Master Templates (Canva)", link: "https://drive.google.com/your-link" },
+];
+</script>
+<style>
+  :root{--red:#C8102E;--crimson:#8E0B1F;--ink:#0E0F11;--graphite:#3B3E44;--steel:#6B6F76;--mist:#F3C3CB;--paper:#F5F3EF;--line:#E6E3DE}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;min-height:100vh;overflow-x:hidden}
+  .cluster{position:fixed;right:0;bottom:0;width:min(46vw,520px);z-index:0;pointer-events:none}
+  .glow{position:fixed;right:-10vw;bottom:-10vw;width:60vw;height:60vw;border-radius:50%;
+        background:radial-gradient(circle,rgba(200,16,46,.13),transparent 65%);z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:1;max-width:760px;padding:44px 52px 80px}
+  header{display:flex;align-items:center;gap:12px}
+  header img{height:38px}
+  header .div{width:2px;height:30px;background:var(--ink)}
+  .wm{width:300px;max-width:80%;margin:40px 0 28px;display:block}
+  .label{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  h1{font-size:clamp(36px,6vw,58px);line-height:1.02;letter-spacing:-.01em;margin:10px 0 40px}
+  h1 .light{font-weight:300;display:block}
+  h1 .bold{font-weight:700}
+  ul{list-style:none;border-top:1px solid var(--line)}
+  li a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 4px;
+       border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:padding .2s,background .2s}
+  li a:hover{padding-left:16px;background:rgba(245,243,239,.85)}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+  .cap{font-size:20px;font-weight:700}
+  .arrow{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;
+         font-size:18px;transition:background .2s,color .2s,border-color .2s}
+  li a:hover .arrow{background:var(--red);border-color:var(--red);color:#fff}
+  footer{margin-top:48px;display:flex;align-items:center;gap:14px;font-size:12px;color:var(--steel)}
+  footer img{height:44px}
+  footer b{display:block;font-size:11px;letter-spacing:.14em;color:var(--ink)}
+  @media (max-width:600px){.wrap{padding:28px 22px 60px}.cap{font-size:17px}.cluster{opacity:.35}}
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <!-- Facet Cluster: 11 fixed tones, 1px Mist seams -->
+  <svg class="cluster" viewBox="559 519 521 561" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+    <g stroke="#F3C3CB" stroke-width="1" stroke-linejoin="miter">
+      <polygon points="560,1080 700,860 760,1080" fill="#C8102E"/>
+      <polygon points="700,860 860,940 760,1080" fill="#A90D27"/>
+      <polygon points="860,940 1080,1080 760,1080" fill="#D9233F"/>
+      <polygon points="860,940 950,820 1080,1080" fill="#8E0B1F"/>
+      <polygon points="950,820 1080,700 1080,1080" fill="#E24A60"/>
+      <polygon points="700,860 820,760 860,940" fill="#B80F2A"/>
+      <polygon points="820,760 950,820 860,940" fill="#F07A8A"/>
+      <polygon points="820,760 930,680 950,820" fill="#9C0C24"/>
+      <polygon points="930,680 1080,700 950,820" fill="#D01632"/>
+      <polygon points="930,680 1000,600 1080,700" fill="#E8566B"/>
+      <polygon points="1000,600 1080,520 1080,700" fill="#C21330"/>
+    </g>
+  </svg>
+
+  <main class="wrap">
+    <header>
+      <img src="assets/bbs.png" alt="BRAC Business School">
+      <span class="div"></span>
+      <img src="assets/hsbc.png" alt="HSBC">
+    </header>
+
+    <img class="wm" src="assets/wordmark.png" alt="Business Case Competition 2027">
+
+    <div class="label">Design Portfolio · 2027</div>
+    <h1><span class="light">Many facets.</span><span class="bold">One sharp answer.</span></h1>
+
+    <ul id="list"></ul>
+
+    <footer>
+      <div><b>ORGANIZED BY</b></div>
+      <img src="assets/bizbee.png" alt="BizBee">
+    </footer>
+  </main>
+
+<script>
+  const list = document.getElementById('list');
+  LINKS.forEach(item => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <a href="${item.link}" target="_blank" rel="noopener">
+        <div>
+          ${item.tag ? `<div class="tag">${item.tag}</div>` : ''}
+          <div class="cap">${item.caption}</div>
+        </div>
+        <span class="arrow">↗</span>
+      </a>`;
+    list.appendChild(li);
+  });
+</script>
+</body>
+</html>
